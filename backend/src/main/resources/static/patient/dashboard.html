@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal | Nexus Health</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="css/patient.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-staff-snake sidebar-logo"></i>
+                <div class="sidebar-title">Nexus Health</div>
+            </div>
+            
+            <div class="sidebar-nav">
+                <div class="nav-item active" onclick="switchView('view-overview', this)">
+                    <i class="fa-solid fa-chart-pie"></i> Overview
+                </div>
+                <div class="nav-item" onclick="switchView('view-medications', this); loadMedications();">
+                    <i class="fa-solid fa-pills"></i> Medications
+                </div>
+                <div class="nav-item" onclick="switchView('view-treatments', this); loadTreatments();">
+                    <i class="fa-solid fa-notes-medical"></i> Treatments
+                </div>
+                <div class="nav-item" onclick="switchView('view-appointments', this); loadAppointments();">
+                    <i class="fa-regular fa-calendar-check"></i> Appointments
+                </div>
+                <div class="nav-item" onclick="switchView('view-reminders', this); loadReminderPrefs();">
+                    <i class="fa-solid fa-bell"></i> Reminders
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar avatar-text">PT</div>
+                    <div class="user-info">
+                        <div class="user-name user-name-display">Loading...</div>
+                        <div class="user-role">Patient</div>
+                    </div>
+                    <button class="icon-btn" onclick="logout()" title="Logout">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h2 class="page-title" id="pageTitle">Patient Dashboard</h2>
+                <div class="topbar-actions">
+                    <button class="icon-btn" onclick="switchView('view-reminders', document.querySelectorAll('.nav-item')[4])">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge" id="reminderBadge" style="display: none;">0</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-area">
+                
+                <!-- 1. Overview View -->
+                <section id="view-overview" class="view-section active">
+                    <div class="grid grid-cols-3 gap-6 mb-6">
+                        <div class="card stat-card">
+                            <div class="stat-icon success">
+                                <i class="fa-solid fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">Upcoming Reminders</div>
+                                <div class="stat-value" id="statReminders">0</div>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-pills"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">Active Medications</div>
+                                <div class="stat-value" id="statMeds">0</div>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon warning">
+                                <i class="fa-regular fa-calendar"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">Next Appointment</div>
+                                <div class="stat-value text-lg" id="statApt" style="margin-top: 0.25rem;">None</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Due Today</h3>
+                            </div>
+                            <div class="card-body" style="padding: 0;">
+                                <div id="todayRemindersList">
+                                    <div class="empty-state">
+                                        <i class="fa-regular fa-bell"></i>
+                                        <p>No reminders due today.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Recent Lab Results</h3>
+                            </div>
+                            <div class="card-body" style="padding: 0;">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Test</th>
+                                            <th>Date</th>
+                                            <th>Result</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="labResultsTable">
+                                        <tr><td colspan="3" class="text-center">Loading...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 2. Medications View -->
+                <section id="view-medications" class="view-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">My Medications</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="medicationsList" class="grid grid-cols-2 gap-4">
+                                <div class="empty-state" style="grid-column: span 2;">
+                                    <i class="fa-solid fa-pills"></i>
+                                    <p>Loading medications...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 3. Treatments View -->
+                <section id="view-treatments" class="view-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Treatment History</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="treatmentsList">
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-notes-medical"></i>
+                                    <p>Loading treatments...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Appointments View -->
+                <section id="view-appointments" class="view-section">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3>My Appointments</h3>
+                        <button class="btn btn-primary" onclick="openModal('requestAptModal')">
+                            <i class="fa-solid fa-plus"></i> Request Appointment
+                        </button>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date & Time</th>
+                                        <th>Doctor</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointmentsTable">
+                                    <tr><td colspan="4" class="text-center">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 5. Reminders View -->
+                <section id="view-reminders" class="view-section">
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="card" style="grid-column: span 2;">
+                            <div class="card-header">
+                                <h3 class="card-title">Reminder History</h3>
+                            </div>
+                            <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Medication</th>
+                                            <th>Scheduled For</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="reminderHistoryTable">
+                                        <tr><td colspan="4" class="text-center">Loading...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Preferences</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="reminderPrefForm" onsubmit="saveReminderPrefs(event)">
+                                    <div class="form-group">
+                                        <label class="form-label">Advance Notification (minutes)</label>
+                                        <input type="number" id="prefAdvance" class="form-control" min="5" max="1440" required>
+                                    </div>
+                                    <div class="form-group mb-4">
+                                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--color-text-light);">
+                                            <input type="checkbox" id="prefSms"> Enable SMS Reminders
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Quiet Hours Start</label>
+                                        <input type="time" id="prefQuietStart" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Quiet Hours End</label>
+                                        <input type="time" id="prefQuietEnd" class="form-control">
+                                    </div>
+                                    <button type="submit" id="btnSavePrefs" class="btn btn-primary btn-block">Save Preferences</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Request Appointment Modal -->
+    <div class="modal-backdrop" id="requestAptModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Request Appointment</h3>
+                <button class="modal-close" onclick="closeModal('requestAptModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="requestAptForm" onsubmit="submitAppointmentRequest(event)">
+                    <div class="form-group">
+                        <label class="form-label">Preferred Date & Time</label>
+                        <input type="datetime-local" id="aptDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Type</label>
+                        <select id="aptType" class="form-control" required>
+                            <option value="GENERAL">General Checkup</option>
+                            <option value="SPECIALIST">Specialist Consult</option>
+                            <option value="FOLLOW_UP">Follow Up</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Reason / Notes</label>
+                        <textarea id="aptNotes" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('requestAptModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="btnSubmitApt">Submit Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Widget -->
+    <div class="chatbot-widget" id="chatbotWidget">
+        <button class="chatbot-toggle" onclick="toggleChatbot()">
+            <i class="fa-solid fa-robot"></i>
+        </button>
+        <div class="chatbot-window">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <i class="fa-solid fa-robot"></i> Nexus AI Assistant
+                </div>
+                <button class="chatbot-close" onclick="toggleChatbot()">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+            </div>
+            <div class="chatbot-disclaimer">
+                <i class="fa-solid fa-triangle-exclamation"></i> For informational purposes only. Does not replace medical advice.
+            </div>
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message assistant">
+                    <div class="message-bubble">
+                        Hello! I'm your Nexus Health AI Assistant. I can help answer questions about your medications and treatments. How can I help you today?
+                    </div>
+                </div>
+            </div>
+            <form class="chatbot-input" onsubmit="sendChatMessage(event)">
+                <input type="text" id="chatInput" placeholder="Type your message..." required autocomplete="off">
+                <button type="submit" id="chatSubmitBtn"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/utils.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="js/patient-dashboard.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

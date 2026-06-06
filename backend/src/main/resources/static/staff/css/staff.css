@@ -1,0 +1,95 @@
+/* 
+ * Staff Portal Specific Styles
+ */
+
+/* Search Bar */
+.search-bar {
+    position: relative;
+    width: 250px;
+}
+
+.search-bar i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+}
+
+.search-bar input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-light);
+    padding: 0.6rem 1rem 0.6rem 2.5rem;
+    border-radius: var(--radius-full);
+    outline: none;
+    transition: all var(--transition-fast);
+}
+
+.search-bar input:focus {
+    background: var(--color-surface);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-alpha);
+    width: 300px;
+}
+
+/* Patient Detail View */
+.profile-details {
+    margin-top: 1.5rem;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.detail-value {
+    font-weight: 500;
+    color: var(--color-text-light);
+}
+
+.tabs.border-b {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.tabs.border-b .tab-btn {
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+    padding: 1rem 1.5rem;
+    background: transparent;
+    box-shadow: none;
+}
+
+.tabs.border-b .tab-btn.active {
+    border-bottom-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* Audit Log Table Styles */
+.audit-action {
+    font-family: monospace;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.audit-action.create { background: rgba(16, 185, 129, 0.15); color: var(--color-success); }
+.audit-action.update { background: rgba(59, 130, 246, 0.15); color: var(--color-info); }
+.audit-action.delete { background: rgba(239, 68, 68, 0.15); color: var(--color-danger); }
+.audit-action.login { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
